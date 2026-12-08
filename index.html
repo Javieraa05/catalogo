@@ -43,8 +43,16 @@
 
   <!-- Barra inferior con el resumen del pedido -->
   <button class="bar" id="barra" type="button" hidden>
-    <span>Ver pedido</span>
-    <span id="barra-info"></span>
+    <span class="bar-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg>
+      <span class="bar-count" id="barra-cantidad">0</span>
+    </span>
+    <span class="bar-text">
+      <strong>Ver pedido</strong>
+      <small>Enviar por WhatsApp</small>
+    </span>
+    <span class="bar-total" id="barra-total"></span>
+    <svg class="bar-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
   </button>
 
   <!-- Carrito -->

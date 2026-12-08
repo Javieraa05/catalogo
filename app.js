@@ -42,7 +42,8 @@
     piePagina: $('#pie-pagina'),
     contador: $('#contador'),
     barra: $('#barra'),
-    barraInfo: $('#barra-info'),
+    barraCantidad: $('#barra-cantidad'),
+    barraTotal: $('#barra-total'),
     panel: $('#carrito'),
     lineas: $('#lineas'),
     pieCarrito: $('#pie-carrito'),
@@ -57,6 +58,7 @@
   let carrito = cargarCarrito(); // { idProducto: cantidad }
   let filtroTexto = '';
   let filtroCategoria = '';
+  let unidadesPrevias = null;
 
   /* ---------- Utilidades ---------- */
 
@@ -238,7 +240,16 @@
     ui.contador.hidden = unidades === 0;
 
     ui.barra.hidden = unidades === 0;
-    ui.barraInfo.textContent = unidades + (unidades === 1 ? ' producto' : ' productos') + ' · ' + dinero(total);
+    ui.barra.setAttribute('aria-label', `Ver pedido: ${unidades} ${unidades === 1 ? 'producto' : 'productos'}, total ${dinero(total)}`);
+    ui.barraCantidad.textContent = unidades;
+    ui.barraTotal.textContent = dinero(total);
+    // Pequeño salto del ícono cuando se agrega algo
+    if (unidadesPrevias !== null && unidades > unidadesPrevias) {
+      ui.barra.classList.remove('pop');
+      void ui.barra.offsetWidth;
+      ui.barra.classList.add('pop');
+    }
+    unidadesPrevias = unidades;
 
     ui.pieCarrito.hidden = items.length === 0;
     ui.total.replaceChildren(dinero(total), sinPrecio ? h('small', {}, ' + productos a consultar') : '');
