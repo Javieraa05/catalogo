@@ -4,7 +4,7 @@
    ============================================================ */
 window.CONFIG = {
   // Nombre que aparece arriba en la página
-  nombreTienda: "Mi Tienda",
+  nombreTienda: "EveShop",
 
   // Frase corta debajo del nombre (déjala vacía "" si no quieres ninguna)
   eslogan: "Elige tus productos y envíanos el pedido por WhatsApp",
@@ -14,7 +14,7 @@ window.CONFIG = {
 
   // Tu número de WhatsApp CON código de país, sin "+", sin espacios ni guiones.
   // Ejemplo: si tu número es +58 412-123-4567, escribe "584121234567"
-  whatsapp: "",
+  whatsapp: "5351040507",
 
   // Moneda
   moneda: "$",

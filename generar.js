@@ -1,20 +1,17 @@
 /* ============================================================
-   Lee las fotos de la carpeta "productos" y crea "productos.js",
+   Lee la carpeta "productos" y crea "productos.js",
    el archivo con la lista de productos que usa la página.
 
    - En GitHub se ejecuta solo cada vez que subes cambios.
    - En tu PC haz doble clic en "actualizar.bat" (o: node generar.js).
 
-   Formato del nombre de cada foto:
-       Nombre - Precio - Descripción.jpg
-   Ejemplos:
-       Camisa azul - 25000 - Algodón, tallas S a XL.jpg
-       Gorra negra - 12.500.jpg
-       Vela grande - Consultar - Aroma a vainilla.png
+   Cada producto son dos archivos en la carpeta "productos":
+       Camisa azul - 25000.jpg   <- la foto: Nombre - Precio
+       Camisa azul.txt           <- la descripción (opcional)
 
-   - Subcarpetas = categorías (productos/Ropa/..., productos/Hogar/...)
-   - Descripción larga: un .txt con el mismo nombre que la foto,
-     o solo con el nombre del producto (ej. "Gorra negra.txt").
+   - El precio puede ir como 25000, 25.000 o 25,50.
+     Si pones "Consultar" en vez del precio, se muestra "Consultar precio".
+   - Opcional: subcarpetas dentro de "productos" = categorías.
    - Lo que empieza con "_" se ignora (sirve para ocultar productos).
    ============================================================ */
 'use strict';
@@ -50,6 +47,18 @@ function leerPrecio(texto) {
   return Number.isFinite(n) ? n : null;
 }
 
+// "Camisa azul - 25000" -> { nombre: "Camisa azul", precio: 25000 }
+function leerNombreYPrecio(base) {
+  const partes = base.split(SEPARADOR).map(s => s.trim()).filter(Boolean);
+  if (partes.length >= 2) {
+    const ultimo = partes[partes.length - 1];
+    if (/\d/.test(ultimo) || /^(a\s+)?consultar$/i.test(ultimo)) {
+      return { nombre: partes.slice(0, -1).join(' - '), precio: leerPrecio(ultimo) };
+    }
+  }
+  return { nombre: base, precio: null };
+}
+
 function leerTexto(ruta) {
   return fs.readFileSync(ruta, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n').trim();
 }
@@ -58,13 +67,17 @@ function rutaWeb(ruta) {
   return path.relative(RAIZ, ruta).split(path.sep).map(encodeURIComponent).join('/');
 }
 
+const clave = s => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+
 function recorrer(dir, categoria, lista, avisos) {
   const entradas = fs.readdirSync(dir, { withFileTypes: true })
     .filter(e => !e.name.startsWith('.') && !e.name.startsWith('_'));
 
+  // Descripciones (.txt) de esta carpeta, por nombre
   const txts = new Map(entradas
     .filter(e => e.isFile() && path.extname(e.name).toLowerCase() === '.txt')
-    .map(e => [e.name.slice(0, -4).normalize('NFC').toLowerCase().trim(), path.join(dir, e.name)]));
+    .map(e => [clave(e.name.slice(0, -4)), path.join(dir, e.name)]));
+  const txtsUsados = new Set();
 
   for (const e of entradas) {
     const ruta = path.join(dir, e.name);
@@ -79,29 +92,23 @@ function recorrer(dir, categoria, lista, avisos) {
     if (!e.isFile() || !IMAGENES.includes(ext)) continue;
 
     const base = e.name.slice(0, -ext.length).normalize('NFC').trim();
-    const partes = base.split(SEPARADOR).map(s => s.trim());
-    const nombre = partes[0];
-    let precio = null;
-    let descripcion = '';
+    const { nombre, precio } = leerNombreYPrecio(base);
 
-    if (partes.length >= 2) {
-      if (/\d/.test(partes[1])) {
-        precio = leerPrecio(partes[1]);
-        descripcion = partes.slice(2).join(' - ');
-      } else if (/consult/i.test(partes[1]) || partes.length > 2) {
-        descripcion = partes.slice(2).join(' - ');
-      } else {
-        descripcion = partes[1];
-      }
-    }
-
-    const txt = txts.get(base.toLowerCase()) || txts.get(nombre.toLowerCase());
-    if (txt) descripcion = leerTexto(txt);
+    // La descripción sale de "Nombre.txt" (o de un .txt con el mismo nombre que la foto)
+    const txt = txts.get(clave(nombre)) || txts.get(clave(base));
+    const descripcion = txt ? leerTexto(txt) : '';
+    if (txt) txtsUsados.add(txt);
 
     const id = path.relative(CARPETA, ruta).split(path.sep).join('/');
     if (precio == null) avisos.push(`Sin precio (se mostrará "Consultar precio"): ${id}`);
 
     lista.push({ id, nombre, precio, descripcion, categoria: categoria || '', imagen: rutaWeb(ruta) });
+  }
+
+  for (const txt of txts.values()) {
+    if (!txtsUsados.has(txt)) {
+      avisos.push(`Esta descripción no coincide con ninguna foto: ${path.relative(CARPETA, txt)}`);
+    }
   }
 }
 
@@ -128,7 +135,9 @@ function main() {
   console.log(`Listo: ${lista.length} producto(s) en el catálogo.`);
   for (const p of lista) {
     const cat = p.categoria ? `[${p.categoria}] ` : '';
-    console.log(`  - ${cat}${p.nombre}${p.precio != null ? ' · ' + p.precio : ''}`);
+    const precio = p.precio != null ? ' · ' + p.precio : '';
+    const desc = p.descripcion ? '' : '  (sin descripción)';
+    console.log(`  - ${cat}${p.nombre}${precio}${desc}`);
   }
   for (const a of avisos) console.log('Aviso: ' + a);
 }

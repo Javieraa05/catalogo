@@ -14,29 +14,26 @@ Abre **`config.js`** con el Bloc de notas y cambia:
 
 ## 2. Agrega tus productos
 
-Pon las fotos en la carpeta **`productos`**. El nombre del archivo es la información del producto:
+Cada producto son **dos archivos** dentro de la carpeta **`productos`**:
 
 ```
-Nombre - Precio - Descripción.jpg
+productos/
+  Camisa azul - 25000.jpg    <- la foto, con el nombre y el precio
+  Camisa azul.txt            <- la descripción
+  Gorra negra - 12.500.jpg
+  Gorra negra.txt
 ```
 
-Ejemplos:
-
-| Archivo | Resultado |
-|---|---|
-| `Camisa azul - 25000 - Algodón, tallas S a XL.jpg` | Camisa azul, $25.000, con descripción |
-| `Gorra negra - 12.500.jpg` | Gorra negra, $12.500, sin descripción |
-| `Vela grande - Consultar - Aroma a vainilla.png` | Muestra "Consultar precio" |
-
-Reglas:
-
-- Separa las partes con **espacio, guion, espacio** (` - `).
-- El precio puede ir como `25000`, `25.000` o `25,50`.
-- **Categorías:** crea subcarpetas dentro de `productos` (por ejemplo `productos/Ropa`, `productos/Hogar`). Aparecen como botones de filtro.
-- **Descripción larga:** crea un archivo `.txt` con el mismo nombre que la foto, o solo con el nombre del producto (por ejemplo `Gorra negra.txt`). Sirve para textos con varias líneas o con signos que Windows no deja poner en un nombre de archivo (`? : " / * < > |`).
-- **Ocultar un producto** sin borrarlo: pon un guion bajo al inicio del nombre (`_Gorra negra - 12500.jpg`).
+- **La foto** se llama `Nombre - Precio` (separados por **espacio, guion, espacio**). El precio puede ir como `25000`, `25.000` o `25,50`.
+- **El .txt** se llama igual que el producto, sin el precio (`Camisa azul.txt`), y adentro escribes la descripción. Puede tener varias líneas. Así, si cambias el precio, solo renombras la foto.
+- Sin `.txt`, el producto aparece sin descripción.
+- Si en vez del precio escribes `Consultar` (`Vela grande - Consultar.jpg`), se muestra "Consultar precio".
+- **Ocultar un producto** sin borrarlo: pon un guion bajo al inicio del nombre de la foto (`_Gorra negra - 12500.jpg`).
 - Formatos de foto: `.jpg`, `.png`, `.webp`, `.gif`, `.avif`, `.svg`.
 - Usa fotos livianas (idealmente menos de 500 KB y unos 1000 px de ancho) para que la página cargue rápido en el celular.
+- Opcional: si creas subcarpetas dentro de `productos` (por ejemplo `productos/Ropa`), aparecen como categorías para filtrar.
+
+Al ejecutar `actualizar.bat` verás la lista de productos encontrados y un aviso si a alguno le falta el precio o si un `.txt` no coincide con ninguna foto (por ejemplo, por un error de escritura en el nombre).
 
 Los productos de ejemplo que vienen en la carpeta son solo de muestra: bórralos cuando pongas los tuyos.
 
