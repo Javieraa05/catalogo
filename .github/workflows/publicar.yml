@@ -1,0 +1,40 @@
+# Cada vez que subes cambios a GitHub, esto:
+#   1. Lee la carpeta "productos" y genera la lista de productos
+#   2. Publica la página en GitHub Pages
+# Requiere: Settings > Pages > Source = "GitHub Actions"
+name: Publicar catálogo
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar lista de productos
+        run: node generar.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

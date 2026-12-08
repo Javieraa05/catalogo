@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo</title>
+  <meta name="description" content="Catálogo de productos. Arma tu pedido y envíalo por WhatsApp.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <img id="logo" alt="" hidden>
+        <div class="brand-text">
+          <h1 id="nombre-tienda">Catálogo</h1>
+          <p id="eslogan" hidden></p>
+        </div>
+      </div>
+      <button class="cart-btn" id="abrir-carrito" type="button" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg>
+        <span class="badge" id="contador" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar productos…" aria-label="Buscar productos" autocomplete="off">
+      </label>
+      <div class="chips" id="categorias" role="group" aria-label="Categorías" hidden></div>
+    </div>
+
+    <section class="grid" id="productos" aria-label="Productos"></section>
+    <p class="empty" id="sin-resultados" hidden></p>
+  </main>
+
+  <footer class="site-footer wrap" id="pie-pagina"></footer>
+
+  <!-- Barra inferior con el resumen del pedido -->
+  <button class="bar" id="barra" type="button" hidden>
+    <span>Ver pedido</span>
+    <span id="barra-info"></span>
+  </button>
+
+  <!-- Carrito -->
+  <div class="overlay" id="fondo"></div>
+  <aside class="drawer" id="carrito" aria-label="Carrito" inert>
+    <div class="drawer-head">
+      <h2>Tu pedido</h2>
+      <button class="icon-btn" id="cerrar-carrito" type="button" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="lines" id="lineas"></ul>
+    <div class="drawer-foot" id="pie-carrito">
+      <label class="field">Tu nombre (opcional)
+        <input id="cliente" type="text" autocomplete="name" maxlength="80">
+      </label>
+      <label class="field">Nota o dirección (opcional)
+        <textarea id="nota" rows="2" maxlength="500"></textarea>
+      </label>
+      <div class="total"><span>Total</span><strong id="total"></strong></div>
+      <button class="btn btn-wa" id="enviar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <button class="link-btn" id="vaciar" type="button">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Detalle de producto -->
+  <dialog class="detail" id="detalle" aria-label="Detalle del producto">
+    <button class="icon-btn detail-close" id="cerrar-detalle" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="detail-inner" id="detalle-contenido"></div>
+  </dialog>
+
+  <div class="toast" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
