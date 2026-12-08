@@ -1,0 +1,8 @@
+Conecta cualquier panel solar con salida MC4 a tu estación EcoFlow y empieza a cargar con el sol.
+
+De MC4 (panel solar) a XT60 (entrada solar de la estación)
+Compatible con estaciones EcoFlow con entrada XT60
+Cable rojo y negro bien identificado, sin confusión de polaridad
+Largo de 3 metros para dejar la estación a la sombra
+
+También en 6 metros por 35 USD.

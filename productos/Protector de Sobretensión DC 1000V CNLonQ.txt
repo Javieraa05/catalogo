@@ -1,0 +1,9 @@
+Protege tus paneles, inversor y baterías de rayos y picos de voltaje. Un protector barato hoy te ahorra un equipo caro mañana.
+
+Marca CNLonQ, modelo LD1-40PV (SPD tipo 2, 2 polos)
+Tensión máx. de trabajo: 1000 V DC
+Corriente de descarga: 20 kA nominal / 40 kA máx.
+Nivel de protección: 3.6 kV · Norma IEC 61643-31
+Ventanilla indicadora de estado y montaje en riel DIN
+
+Perfecto para el lado DC de tu sistema solar.
