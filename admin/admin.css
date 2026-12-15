@@ -1,0 +1,164 @@
+/* ============================================================
+   Estilos del panel de control (usa también ../styles.css)
+   ============================================================ */
+body.admin { min-height: 100dvh; }
+
+/* ---------- Pantallas de acceso ---------- */
+.screen { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+.auth-card {
+  width: min(400px, 100%);
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 28px 24px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.auth-card.wide { width: min(560px, 100%); }
+.auth-head { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 4px; text-align: center; }
+.auth-head.left { align-items: flex-start; text-align: left; }
+.auth-icon {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 4px;
+  border-radius: 16px; background: var(--accent-soft); color: var(--accent);
+}
+.auth-icon svg { width: 26px; height: 26px; }
+.auth-card h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
+.auth-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.auth-card .btn { height: 48px; }
+.link-back { align-self: center; color: var(--muted); font-size: .88rem; text-decoration: none; }
+.link-back:hover { color: var(--text); }
+.form-error {
+  margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: #fdecea; color: var(--danger); font-size: .88rem;
+}
+.form-note {
+  margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: #fff8e6; color: #7a5a00; font-size: .88rem;
+}
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: .92rem; }
+.steps a { color: var(--accent); font-weight: 600; }
+
+/* ---------- Encabezado ---------- */
+.btn-ghost {
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: #cfcac1; }
+.topbar .btn-ghost { flex: none; height: 40px; padding: 0 14px; font-size: .88rem; }
+
+/* ---------- Estado de publicación ---------- */
+.status {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 16px; padding: 12px 14px;
+  border: 1px solid; border-radius: 12px; font-size: .9rem;
+}
+.status.publicando { background: #fff8e6; border-color: #f2dc9e; color: #6f5200; }
+.status.ok { background: #eaf6ee; border-color: #bfe3cb; color: #146c3a; }
+.status.error { background: #fdecea; border-color: #f4c6c0; color: var(--danger); }
+.status a { color: inherit; font-weight: 700; }
+.spinner {
+  flex: none; width: 16px; height: 16px;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: girar .8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Barra de herramientas ---------- */
+.admin-toolbar { display: flex; gap: 10px; padding: 18px 0 12px; }
+.admin-toolbar .search { flex: 1; min-width: 0; }
+.btn-new { flex: none; width: auto; height: 46px; padding: 0 18px; border-radius: 12px; }
+.admin-tabs { padding-bottom: 14px; }
+.chip span { margin-left: 2px; opacity: .6; font-variant-numeric: tabular-nums; }
+
+/* ---------- Lista de productos ---------- */
+.admin-list { list-style: none; margin: 0; padding: 0 0 48px; display: flex; flex-direction: column; gap: 10px; }
+.item {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: var(--img-bg); }
+.item img.sin-foto { visibility: hidden; }
+.item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.item-info strong { font-size: .95rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.item-meta { color: var(--muted); font-size: .82rem; }
+.pill {
+  align-self: flex-start; margin-top: 4px; padding: 2px 8px;
+  border-radius: 999px; background: #efede8; color: var(--muted);
+  font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.item.vendido { background: #fbfaf8; }
+.item.vendido img { filter: grayscale(1); opacity: .55; }
+.item.vendido strong { color: var(--muted); }
+
+.item-actions { display: flex; align-items: center; gap: 4px; }
+.btn-mini {
+  height: 36px; padding: 0 12px; margin-right: 4px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  font-size: .84rem; font-weight: 600; white-space: nowrap;
+}
+.btn-mini:hover { border-color: #cfcac1; }
+.btn-mini.volver { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.icon-btn.danger:hover { color: var(--danger); background: #fdecea; }
+.icon-btn svg { pointer-events: none; }
+
+@media (max-width: 600px) {
+  .item { grid-template-columns: 56px minmax(0, 1fr); }
+  .item img { width: 56px; height: 56px; }
+  .item-actions { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid var(--line); }
+  .btn-mini { flex: 1; }
+}
+
+/* ---------- Formulario de producto ---------- */
+dialog.form-dialog { width: min(560px, calc(100% - 24px)); overflow: hidden; }
+.form-dialog form { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
+.dialog-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 12px 12px 20px; border-bottom: 1px solid var(--line);
+}
+.dialog-head h2 { margin: 0; font-size: 1.15rem; }
+.dialog-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; overflow-y: auto; }
+.dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.dialog-foot .btn { min-width: 112px; }
+.dialog-foot .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.photo-pick {
+  position: relative; display: grid; place-items: center;
+  aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer;
+  border: 2px dashed var(--line); border-radius: 14px; background: var(--bg);
+  color: var(--muted); font-size: .9rem; text-align: center;
+}
+.photo-pick:hover, .photo-pick:focus-within { border-color: var(--accent); }
+.photo-pick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--img-bg); }
+.photo-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.photo-empty svg { width: 34px; height: 34px; }
+.photo-change {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(20, 18, 15, .7); color: #fff; font-size: .8rem; font-weight: 600;
+}
+.photo-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.row { display: flex; align-items: flex-end; gap: 12px; }
+.row .field { flex: 1; min-width: 0; }
+.check { display: flex; align-items: center; gap: 8px; height: 42px; font-size: .9rem; white-space: nowrap; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.field select {
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 16px; outline: none;
+}
+.field select:focus { border-color: var(--accent); background: #fff; }
+.field input:disabled, .field textarea:disabled { opacity: .55; }
+.dialog-body .field textarea { resize: vertical; min-height: 110px; }
+
+/* ---------- Guardando ---------- */
+.ocupado {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  background: rgba(246, 245, 242, .72);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.ocupado-caja {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; border-radius: 14px;
+  background: var(--text); color: #fff; font-weight: 600;
+  box-shadow: var(--shadow);
+}

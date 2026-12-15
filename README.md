@@ -53,15 +53,35 @@ Puedes ver el progreso en la pestaña **Actions** del repositorio.
 
 ## 5. Actualizar productos después
 
-Agrega, cambia o borra fotos en la carpeta `productos` y súbelas a GitHub (desde la web de GitHub con **Add file → Upload files** también funciona). La página se vuelve a publicar sola en uno o dos minutos.
+La forma más fácil es el **panel de control** (sección 6). También puedes agregar, cambiar o borrar fotos en la carpeta `productos` y subirlas a GitHub (desde la web de GitHub con **Add file → Upload files** también funciona). La página se vuelve a publicar sola en uno o dos minutos.
+
+## 6. Panel de control
+
+Entra con el enlace **Administrar** al pie del catálogo, o directo en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/admin/`. Desde ahí puedes:
+
+- **Agregar** productos con su foto, precio, categoría y descripción (la foto se achica sola para que cargue rápido).
+- **Editar** o **eliminar** productos.
+- **Marcar vendido**: el producto se oculta del catálogo sin borrarse. Con **Volver a mostrar** aparece otra vez.
+
+Cada cambio se guarda en GitHub y la web se actualiza en uno o dos minutos (el panel te avisa cuando está lista).
+
+**La primera vez** el panel te pide un *token* de GitHub, que es el permiso para guardar cambios. Sigue los pasos que aparecen en pantalla. Se guarda cifrado con tu contraseña en `admin/acceso.json`, así que después solo necesitas usuario y contraseña, desde cualquier celular o PC. Si el token vence, el panel te pide uno nuevo.
+
+Para tener en cuenta:
+
+- Si también trabajas con la carpeta en tu PC, antes de subir cambios desde ahí trae primero lo que hiciste en el panel (`git pull`), porque el panel guarda directo en GitHub.
+- La contraseña no está escrita en ningún archivo, solo una huella que permite comprobarla. Para cambiarla hay que generar una huella nueva en `admin/admin.js` (`KDF`) y volver a conectar el token.
+- Si crees que alguien conoce tu contraseña, borra el token en GitHub (**Settings → Developer settings → Personal access tokens**) y crea uno nuevo.
 
 ## Archivos
 
 | Archivo | Para qué sirve |
 |---|---|
-| `config.js` | Tus datos: nombre, WhatsApp, moneda, color. **Este sí lo editas.** |
+| `config.js` | Tus datos: nombre, WhatsApp, moneda, color, repositorio. **Este sí lo editas.** |
 | `productos/` | Las fotos de tus productos. **Aquí agregas productos.** |
 | `index.html`, `styles.css`, `app.js` | La página. No necesitas tocarlos. |
+| `admin/` | El panel de control. |
+| `formato.js` | Reglas del formato `Nombre - Precio` (las usan `generar.js` y el panel). |
 | `generar.js` | Lee la carpeta `productos` y crea `productos.js`. |
 | `productos.js` | Lista de productos generada automáticamente. No la edites. |
 | `actualizar.bat` | Genera la lista y abre la página en tu PC. |

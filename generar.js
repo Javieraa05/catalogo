@@ -12,52 +12,19 @@
    - El precio puede ir como 25000, 25.000 o 25,50.
      Si pones "Consultar" en vez del precio, se muestra "Consultar precio".
    - Opcional: subcarpetas dentro de "productos" = categorías.
-   - Lo que empieza con "_" se ignora (sirve para ocultar productos).
+   - Lo que empieza con "_" se ignora: así se ocultan los productos
+     vendidos (el panel de control lo hace solo).
+   - Las reglas del formato están en formato.js.
    ============================================================ */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
+const { IMAGENES, leerNombreYPrecio, clave } = require('./formato.js');
 
 const RAIZ = __dirname;
 const CARPETA = path.join(RAIZ, 'productos');
 const SALIDA = path.join(RAIZ, 'productos.js');
-const IMAGENES = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.svg'];
-const SEPARADOR = /\s+[-–—]\s+/; // " - " (con espacios), para no cortar nombres como "T-shirt"
-
-// "25000", "25.000", "25,50", "1.250,50", "$ 25.000" -> número
-function leerPrecio(texto) {
-  let t = String(texto).replace(/[^\d.,]/g, '');
-  if (!/\d/.test(t)) return null;
-  const punto = t.lastIndexOf('.');
-  const coma = t.lastIndexOf(',');
-  if (punto > -1 && coma > -1) {
-    // Hay ambos: el último es el separador decimal
-    const decimal = punto > coma ? '.' : ',';
-    const miles = decimal === '.' ? ',' : '.';
-    t = t.split(miles).join('').replace(decimal, '.');
-  } else if (punto > -1 || coma > -1) {
-    const sep = punto > -1 ? '.' : ',';
-    const partes = t.split(sep);
-    // "25.000" o "1.000.000" son miles; "25.5" o "25,50" son decimales
-    const sonMiles = partes.length > 2 || partes[partes.length - 1].length === 3;
-    t = sonMiles ? partes.join('') : partes.join('.');
-  }
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
-
-// "Camisa azul - 25000" -> { nombre: "Camisa azul", precio: 25000 }
-function leerNombreYPrecio(base) {
-  const partes = base.split(SEPARADOR).map(s => s.trim()).filter(Boolean);
-  if (partes.length >= 2) {
-    const ultimo = partes[partes.length - 1];
-    if (/\d/.test(ultimo) || /^(a\s+)?consultar$/i.test(ultimo)) {
-      return { nombre: partes.slice(0, -1).join(' - '), precio: leerPrecio(ultimo) };
-    }
-  }
-  return { nombre: base, precio: null };
-}
 
 function leerTexto(ruta) {
   return fs.readFileSync(ruta, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n').trim();
@@ -66,8 +33,6 @@ function leerTexto(ruta) {
 function rutaWeb(ruta) {
   return path.relative(RAIZ, ruta).split(path.sep).map(encodeURIComponent).join('/');
 }
-
-const clave = s => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
 
 function recorrer(dir, categoria, lista, avisos) {
   const entradas = fs.readdirSync(dir, { withFileTypes: true })

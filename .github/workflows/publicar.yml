@@ -33,7 +33,7 @@ jobs:
       # Agrega ?v=<versión> a los archivos para que los navegadores no usen copias viejas
       - name: Forzar archivos nuevos en el navegador
         run: |
-          sed -i -E "s#(src|href)=\"(styles\.css|config\.js|productos\.js|app\.js)\"#\1=\"\2?v=${GITHUB_SHA::7}\"#g" index.html
+          sed -i -E "s#(src|href)=\"([^\":?]+\.(css|js))\"#\1=\"\2?v=${GITHUB_SHA::7}\"#g" index.html admin/index.html
 
       - uses: actions/configure-pages@v5
 

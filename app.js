@@ -329,7 +329,9 @@
     ui.nombre.textContent = C.nombreTienda;
     ui.eslogan.textContent = C.eslogan;
     ui.eslogan.hidden = !C.eslogan;
-    ui.piePagina.textContent = '© ' + new Date().getFullYear() + ' ' + C.nombreTienda;
+    ui.piePagina.replaceChildren(
+      h('span', {}, '© ' + new Date().getFullYear() + ' ' + C.nombreTienda),
+      h('a', { class: 'admin-link', href: 'admin/', rel: 'nofollow' }, 'Administrar'));
     if (C.logo) {
       ui.logo.src = C.logo;
       ui.logo.hidden = false;

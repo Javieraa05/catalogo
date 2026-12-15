@@ -26,5 +26,8 @@ window.CONFIG = {
   colorPrincipal: "#0f766e",
 
   // Primera línea del mensaje que te llega por WhatsApp
-  mensajePedido: "¡Hola! Quiero hacer este pedido:"
+  mensajePedido: "¡Hola! Quiero hacer este pedido:",
+
+  // Repositorio de GitHub del catálogo (lo usa el panel de control para guardar cambios)
+  repositorio: "Javieraa05/catalogo"
 };
